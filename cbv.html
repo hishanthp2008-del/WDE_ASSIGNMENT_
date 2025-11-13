@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Portal (Single Page View - INR)</title>
+    <style>
+        /* --- CSS VARIABLES & BASE STYLES --- */
+        :root {
+            --primary-color: #ff6f00; /* Orange/Gold for E-commerce */
+            --secondary-color: #2c3e50; /* Dark for contrast */
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --text-light: #ecf0f1;
+            --text-dark: #34495e;
+            --bg-light: #f4f6f8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-top: 60px; /* Space for fixed header */
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth; 
+        }
+
+        /* --- HEADER & NAVIGATION (Sticky) --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+        .nav-menu ul li {
+            margin-left: 25px;
+        }
+
+        .nav-menu ul li a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            padding: 5px 0;
+            transition: color 0.3s, border-bottom 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-menu ul li a.active,
+        .nav-menu ul li a:hover {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* --- MAIN LAYOUT & SECTIONS --- */
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 10px;
+        }
+        
+        section {
+            padding-top: 40px; 
+            margin-bottom: 40px; 
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), #ff9800);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- PRODUCT GRID (CSS GRID) --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding-bottom: 15px;
+        }
+        
+        /* Image Styling */
+        .product-card img.product-img {
+            width: 100%;
+            height: auto;
+            max-height: 150px; 
+            object-fit: contain; 
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+
+        .submit-btn {
+            background-color: var(--success-color);
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s, opacity 0.3s;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background-color: #27ae60;
+        }
+
+        /* --- CONTACT US SECTION STYLES --- */
+        .contact-content {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-form-container, .contact-info {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Removed .contact-map-placeholder styles since the element is removed */
+        
+        /* Form group styles */
+        .form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            resize: vertical; 
+        }
+        
+        /* --- ABOUT US SECTION STYLES --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .about-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- VALIDATION STYLES (For Register Form) --- */
+        .form-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            max-width: 450px;
+            margin: 40px auto;
+        }
+        
+        .form-group .feedback-message {
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            font-size: 0.8em;
+            padding-top: 3px;
+            color: var(--danger-color);
+            display: none;
+        }
+
+        .form-group input.invalid { border-color: var(--danger-color); }
+        .form-group input.valid { border-color: var(--success-color); }
+
+        .password-strength {
+            margin-top: 5px; height: 5px; background: #eee; border-radius: 3px; overflow: hidden;
+        }
+        .password-strength div { height: 100%; width: 0%; transition: width 0.3s, background-color 0.3s; }
+        .weak { background-color: var(--danger-color); }
+        .medium { background-color: var(--primary-color); width: 66% !important; }
+        .strong { background-color: var(--success-color); width: 100% !important; }
+
+        .submit-btn:disabled { background-color: #bdc3c7; cursor: not-allowed; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="#home" class="logo">E-Com Pro</a>
+        <nav class="nav-menu">
+            <ul id="main-nav-list">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#products" class="nav-link">Product Items</a></li>
+                <li><a href="#contact" class="nav-link">Contact Us</a></li>
+                <li><a href="#about" class="nav-link">About Us</a></li>
+                <li><a href="#register-section" class="nav-link">Login/Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section id="home">
+            <div class="hero-section">
+                <h1>Dynamic Deals! Up to 50% Off Electronics</h1>
+                <p>Explore our curated collections and seamless shopping experience.</p>
+            </div>
+        </section>
+
+        <section id="products">
+            <h2>🔥 Trending Products</h2>
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <img src="https://cdn.mos.cms.futurecdn.net/aeAsuGHPsdeNftt767USaK.jpg" alt="Premium Thin Laptop" class="product-img">
+                    <h4>Laptop Pro 13</h4>
+                    <p>Price: **₹ 85,999**</p>
+                    <button class="submit-btn" style="width: auto;">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://gourban.in/cdn/shop/files/Pulse.jpg?v=1749553994&width=2048" alt="Stainless Steel Smartwatch" class="product-img">
+                    <h4>Smartwatch Elite</h4>
+                    <p>Price: **₹ 14,999**</p>
+                    <button class="submit-btn" style="width: auto;">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://www.jiomart.com/images/product/original/rv5fhr7ftp/oshee-store-airbuds-pro-bluetooth-wireless-earphones-with-touchstone-charging-case-tws-earbuds-earphones-product-images-orv5fhr7ftp-p600365586-0-202304132340.jpg?im=Resize=(420,420)" alt="Wireless Noise Cancelling Earbuds" class="product-img">
+                    <h4>Noise-Cancelling Buds</h4>
+                    <p>Price: **₹ 5,499**</p>
+                    <button class="submit-btn" style="width: auto;">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://m.media-amazon.com/images/I/71vm32j2InL._AC_UF1000,1000_QL80_.jpg" alt="RGB Gaming Mouse" class="product-img">
+                    <h4>Gaming Mouse</h4>
+                    <p>Price: **₹ 1,899**</p>
+                    <button class="submit-btn" style="width: auto;">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>📞 Get in Touch with Customer Care</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>
+                        **Customer Service:** <br>
+                        Phone: <a href="tel:+918005550123">+91 800 555 0123</a> (Mon-Sat, 9am-6pm IST)<br>
+                        Email: <a href="mailto:support@ecompro.com">support@ecompro.com</a>
+                    </p>
+                    <p>
+                        **Headquarters (India):** <br>
+                        401, Digital Tower, Cyber Hub,<br>
+                        Gurugram, Haryana, 122002
+                    </p>
+                    </div>
+
+                <div class="contact-form-container">
+                    <h3>Send us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contact_name">Your Name</label>
+                            <input type="text" id="contact_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact_email">Your Email</label>
+                            <input type="email" id="contact_email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact_message">Message</label>
+                            <textarea id="contact_message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>⭐ About E-Com Pro</h2>
+            <p>E-Com Pro was founded in 2018 with a vision to simplify online shopping and bring high-quality tech products directly to consumers at competitive prices. We are committed to transparency and exceptional customer service.</p>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <h4>Our Mission</h4>
+                    <p>To be the most customer-centric e-commerce platform where people can find and discover anything they might want to buy online.</p>
+                </div>
+                <div class="about-card">
+                    <h4>Our History</h4>
+                    <p>Starting as a small garage startup, we processed our first order in 2018. By 2022, we expanded our catalog to over 5,00,000 items and now proudly serve customers across all Indian states.</p>
+                </div>
+                <div class="about-card">
+                    <h4>Sustainability</h4>
+                    <p>We are dedicated to sustainable packaging and aim for 100% carbon-neutral shipping by 2030, partnering with eco-friendly logistics providers.</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="register-section">
+            <section class="form-section">
+                <h3>🔑 New User Registration</h3>
+                <form id="registrationForm">
+                    
+                    <div class="form-group">
+                        <label for="reg_name">Full Name</label>
+                        <input type="text" id="reg_name" required data-validation="name">
+                        <div class="feedback-message" id="msg_name">Name must be 3+ characters.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg_email">Email Address</label>
+                        <input type="email" id="reg_email" required data-validation="email">
+                        <div class="feedback-message" id="msg_email">Please enter a valid email (e.g., user@domain.com).</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg_password">Password</label>
+                        <input type="password" id="reg_password" required data-validation="password">
+                        <div class="feedback-message" id="msg_password">8+ chars, 1 uppercase, 1 number, 1 symbol.</div>
+                        <div class="password-strength"><div id="strength_bar"></div></div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="registerBtn" disabled>Create Account</button>
+                </form>
+            </section>
+        </div>
+
+
+    </main>
+    
+    <script>
+        // --- 1. ACTIVE NAVIGATION LINK UPDATER (Based on Scroll Position) ---
+        function setupScrollObserver() {
+            // Observe all sections and the dedicated registration div
+            const sections = document.querySelectorAll('main section, #register-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -50% 0px', // Highlight link when section is roughly halfway down the viewport
+                threshold: 0 
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // Use the ID of the observed element to find the corresponding link
+                    const sectionId = entry.target.id;
+                    const correspondingLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+                    
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        if (correspondingLink) {
+                            correspondingLink.classList.add('active');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Manually set 'Home' active on initial load if no other section is intersecting
+            if (window.scrollY === 0) {
+                 document.querySelector('.nav-link[href="#home"]').classList.add('active');
+            }
+        }
+
+        // --- 2. REGISTRATION FORM VALIDATOR (Requirement 2) ---
+        class FormValidator {
+            constructor(formId) {
+                this.form = document.getElementById(formId);
+                this.inputs = this.form.querySelectorAll('input[data-validation]'); 
+                this.submitButton = document.getElementById('registerBtn');
+                this.strengthBar = document.getElementById('strength_bar');
+                
+                // Regex rules for advanced validation
+                this.rules = {
+                    name: /^.{3,}$/, 
+                    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 
+                    password: /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+])[A-Za-z\d!@#$%^&*()_+]{8,}$/ 
+                };
+
+                this.initListeners();
+                this.checkFormValidity();
+            }
+
+            initListeners() {
+                this.inputs.forEach(input => {
+                    input.addEventListener('input', () => this.handleInput(input));
+                    input.addEventListener('blur', () => this.handleInput(input)); 
+                });
+                
+                this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+            }
+
+            getStrength(password) {
+                let score = 0;
+                if (password.length > 7) score++;
+                if (/[A-Z]/.test(password)) score++;
+                if (/\d/.test(password)) score++;
+                if (/[!@#$%^&*()_+?]/.test(password)) score++;
+                return score;
+            }
+
+            updatePasswordStrength(input) {
+                const strength = this.getStrength(input.value);
+                this.strengthBar.className = ''; 
+                
+                if (input.value.length === 0) {
+                    this.strengthBar.style.width = '0%';
+                } else if (strength < 2) {
+                    this.strengthBar.classList.add('weak');
+                } else if (strength === 2 || strength === 3) {
+                    this.strengthBar.classList.add('medium');
+                } else if (strength === 4) {
+                    this.strengthBar.classList.add('strong');
+                }
+            }
+
+            validate(input) {
+                const type = input.dataset.validation;
+                const value = input.value.trim();
+                
+                if (type === 'password') {
+                    this.updatePasswordStrength(input);
+                }
+
+                if (value.length === 0) {
+                    return false; 
+                }
+                
+                const isValid = this.rules[type] ? this.rules[type].test(value) : true;
+                return isValid;
+            }
+
+            handleInput(input) {
+                const isValid = this.validate(input);
+                const msgElement = document.getElementById(`msg_${input.id.split('_')[1]}`); 
+
+                if (input.value.trim().length === 0) {
+                    input.classList.remove('valid', 'invalid');
+                    if (msgElement) msgElement.style.display = 'none';
+                    this.checkFormValidity();
+                    return;
+                }
+
+                if (isValid) {
+                    input.classList.add('valid');
+                    input.classList.remove('invalid');
+                    if (msgElement) msgElement.style.display = 'none';
+                } else {
+                    input.classList.add('invalid');
+                    input.classList.remove('valid');
+                    if (msgElement) msgElement.style.display = 'block';
+                }
+                
+                this.checkFormValidity();
+            }
+
+            checkFormValidity() {
+                let allValid = true;
+                this.inputs.forEach(input => {
+                    if (input.value.trim().length > 0 && !this.validate(input)) {
+                        allValid = false;
+                    }
+                    if (input.value.trim().length === 0) {
+                         allValid = false;
+                    }
+                });
+
+                this.submitButton.disabled = !allValid;
+                return allValid;
+            }
+
+            handleSubmit(e) {
+                e.preventDefault();
+                let finalCheck = true;
+                this.inputs.forEach(input => {
+                    this.handleInput(input); 
+                    if (!this.validate(input)) {
+                        finalCheck = false;
+                    }
+                });
+
+                if (finalCheck) {
+                    this.submitButton.textContent = 'Processing...';
+                    this.submitButton.disabled = true;
+
+                    // Simulated API call delay
+                    setTimeout(() => {
+                        alert('Registration Successful! Welcome to E-Com Pro.');
+                        this.form.reset();
+                        this.submitButton.textContent = 'Create Account';
+                        this.submitButton.disabled = true;
+                        this.strengthBar.className = '';
+                        this.strengthBar.style.width = '0%';
+                        this.inputs.forEach(input => input.classList.remove('valid'));
+                        // Scroll back to the top of the registration section
+                        document.getElementById('register-section').scrollIntoView(); 
+                    }, 500);
+
+                } else {
+                    alert('Please fix the highlighted errors before submitting.');
+                }
+            }
+        }
+
+        // --- 3. CONTACT FORM HANDLER ---
+        function setupContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            if (!contactForm) return; 
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = contactForm.querySelector('.submit-btn');
+                
+                if (contactForm.checkValidity()) {
+                    btn.textContent = 'Sending...';
+                    btn.disabled = true;
+
+                    setTimeout(() => {
+                        alert('Your message has been successfully sent! We will respond within 24 hours.');
+                        contactForm.reset();
+                        btn.textContent = 'Send Inquiry';
+                        btn.disabled = false;
+                    }, 700);
+                }
+            });
+        }
+
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            setupScrollObserver(); 
+            
+            if (document.getElementById('registrationForm')) {
+                new FormValidator('registrationForm');
+            }
+            setupContactForm();
+        });
+    </script>
+</body>
+</html>
